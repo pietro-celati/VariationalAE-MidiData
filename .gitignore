@@ -1,0 +1,48 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Windows and macOS metadata
+*:Zone.Identifier
+.DS_Store
+
+# Raw and preprocessed datasets
+data/raw/
+data/processed/
+
+# Temporary checkpoints
+checkpoint.pth
+*_checkpoint.pth
+confirmation_checkpoints/
+
+# Optuna database
+*.db
+
+# Generated outputs
+outputs/
+output/generated/
+output/random_baseline/
+
+# Editor files
+.vscode/
+.idea/
+
+# ZIP di backup
+*.zip
+
+# Log
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# PyTorch cache
+*.pt~
+
+# Model weights and generated artifacts
+checkpoints/
+output/

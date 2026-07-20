@@ -1,0 +1,22 @@
+{
+  "trial_number": 0,
+  "f1": 0.00982511621417741,
+  "params": {
+    "num_downsampling_layers": 4,
+    "base_channels": 16,
+    "latent_size": 1024,
+    "kernel_size": 3,
+    "use_batch_norm": false,
+    "dropout": 0.0,
+    "pos_weight": 11.622891098010612,
+    "learning_rate": 0.00010829490041084231,
+    "velocity_loss_weight": 0.6137976621401159,
+    "batch_size": 16
+  },
+  "metrics": {
+    "best_precision": 0.006713448018677648,
+    "best_recall": 0.018313281271910033,
+    "best_threshold": 0.88,
+    "best_velocity_mae": 0.26642630465079076
+  }
+}

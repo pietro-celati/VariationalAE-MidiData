@@ -1,0 +1,30 @@
+[
+  {
+    "candidate": "A_optuna_best",
+    "candidate_params": {
+      "name": "A_optuna_best",
+      "pos_weight": 9.2975,
+      "learning_rate": 0.00032256,
+      "velocity_loss_weight": 0.2765
+    },
+    "model_config": {
+      "latent_size": 2048,
+      "base_channels": 32,
+      "num_downsampling_layers": 3,
+      "kernel_size": 5,
+      "use_batch_norm": true,
+      "dropout": 0.0
+    },
+    "fold": 0,
+    "best_epoch": 10,
+    "training_minutes": 178.94487406412762,
+    "threshold": 0.8,
+    "precision": 0.526183019093511,
+    "recall": 0.5535659607989133,
+    "f1": 0.5395272678092131,
+    "tp": 1641560,
+    "fp": 1478191,
+    "fn": 1323868,
+    "velocity_mae": 0.1004540011310393
+  }
+]
