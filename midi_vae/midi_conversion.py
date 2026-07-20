@@ -2,11 +2,7 @@ import numpy as np
 import pretty_midi
 import torch
 
-
-FS = 20
-NUM_CHANNELS = 17
-NUM_PITCHES = 128
-DRUM_CHANNEL = 16
+from midi_vae.config import BASELINE_REPRESENTATION
 
 MAX_GAP_FRAMES = 0
 
@@ -50,17 +46,12 @@ def find_note_runs(active_frames, max_gap_frames=1):
             gap_size = frame - last_active
 
             if gap_size > max_gap_frames:
-                runs.append(
-                    (start, last_active + 1)
-                )
-
+                runs.append((start, last_active + 1))
                 start = None
                 last_active = None
 
     if start is not None:
-        runs.append(
-            (start, last_active + 1)
-        )
+        runs.append((start, last_active + 1))
 
     return runs
 
@@ -73,28 +64,23 @@ def dense_tensor_to_midi(
 ):
     if isinstance(presence_probability, torch.Tensor):
         presence_probability = (
-            presence_probability
-            .detach()
-            .cpu()
-            .numpy()
+            presence_probability.detach().cpu().numpy()
         )
 
     if isinstance(velocity, torch.Tensor):
-        velocity = (
-            velocity
-            .detach()
-            .cpu()
-            .numpy()
-        )
+        velocity = velocity.detach().cpu().numpy()
 
     if presence_probability.shape != velocity.shape:
         raise ValueError(
             "Presence e velocity devono avere la stessa shape."
         )
 
-    if presence_probability.shape[0] != NUM_CHANNELS:
+    if (
+        presence_probability.shape[0]
+        != BASELINE_REPRESENTATION.num_channels
+    ):
         raise ValueError(
-            f"Attesi {NUM_CHANNELS} canali, "
+            f"Attesi {BASELINE_REPRESENTATION.num_channels} canali, "
             f"ricevuti {presence_probability.shape[0]}."
         )
 
@@ -102,8 +88,10 @@ def dense_tensor_to_midi(
 
     total_notes = 0
 
-    for channel in range(NUM_CHANNELS):
-        is_drum = channel == DRUM_CHANNEL
+    for channel in range(BASELINE_REPRESENTATION.num_channels):
+        is_drum = (
+            channel == BASELINE_REPRESENTATION.drum_channel
+        )
 
         if is_drum:
             program = 0
@@ -115,7 +103,7 @@ def dense_tensor_to_midi(
             is_drum=is_drum,
         )
 
-        for pitch in range(NUM_PITCHES):
+        for pitch in range(BASELINE_REPRESENTATION.num_pitches):
             probabilities = presence_probability[
                 channel,
                 pitch,
@@ -149,8 +137,15 @@ def dense_tensor_to_midi(
                     min(127, midi_velocity),
                 )
 
-                start_seconds = start_frame / FS
-                end_seconds = end_frame / FS
+                start_seconds = (
+                    start_frame
+                    / BASELINE_REPRESENTATION.fs
+                )
+
+                end_seconds = (
+                    end_frame
+                    / BASELINE_REPRESENTATION.fs
+                )
 
                 note = pretty_midi.Note(
                     velocity=midi_velocity,
@@ -163,7 +158,7 @@ def dense_tensor_to_midi(
 
                 total_notes += 1
 
-        if len(instrument.notes) > 0:
+        if instrument.notes:
             midi.instruments.append(instrument)
 
     midi.write(output_path)
