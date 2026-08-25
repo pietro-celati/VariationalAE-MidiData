@@ -5,7 +5,7 @@ import numpy as np
 import torch
 
 from midi_vae.vae_model import MidiVAE
-from preprocessing import sparse_window_to_dense
+from midi_vae. preprocessing import sparse_window_to_dense
 from midi_vae.midi_conversion import dense_tensor_to_midi
 
 
